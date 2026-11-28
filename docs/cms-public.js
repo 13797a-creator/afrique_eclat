@@ -13,11 +13,12 @@
   const carousel=document.querySelector('.featured-carousel');if(!carousel)return;
   const slides=[...carousel.querySelectorAll('[data-feature-slide]')],dots=[...carousel.querySelectorAll('.featured-dots button')];
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLocaleLowerCase('fr');
+  const releases=Array(slides.length).fill(null);
+  books.filter(book=>Number(book.newReleaseOrder)>0&&Number(book.newReleaseOrder)<=slides.length).sort((a,b)=>Number(a.newReleaseOrder)-Number(b.newReleaseOrder)).forEach(book=>{const slot=Number(book.newReleaseOrder)-1;if(!releases[slot])releases[slot]=book});
   const priority=['Quand l’espoir renaît','AKOUBA','Le Venin de la haine'];
-  const releases=[];
-  priority.forEach(name=>{const match=books.find(book=>normalize(book.title)===normalize(name));if(match&&!releases.includes(match))releases.push(match)});
-  [...books].sort((a,b)=>Number(b.year||0)-Number(a.year||0)).forEach(book=>{if(releases.length<slides.length&&!releases.includes(book))releases.push(book)});
-  releases.slice(0,slides.length).forEach((book,index)=>{
+  priority.forEach(name=>{const match=books.find(book=>normalize(book.title)===normalize(name));if(match&&!releases.includes(match)){const slot=releases.indexOf(null);if(slot>=0)releases[slot]=match}});
+  [...books].sort((a,b)=>Number(b.year||0)-Number(a.year||0)).forEach(book=>{if(!releases.includes(book)){const slot=releases.indexOf(null);if(slot>=0)releases[slot]=book}});
+  releases.filter(Boolean).forEach((book,index)=>{
    const root=slides[index];if(!root)return;
    const eyebrow=root.querySelector('.featured-copy .eyebrow'),title=root.querySelector('.featured-copy h3'),desc=root.querySelector('.featured-copy>p:not(.eyebrow)'),link=root.querySelector('.featured-link'),img=root.querySelector('.featured-visual img'),note=root.querySelector('.featured-visual>span');
    if(eyebrow)eyebrow.textContent=`NOUVELLE PARUTION · ${book.genre||'LIVRE'}${book.year?` · ${book.year}`:''}`;
