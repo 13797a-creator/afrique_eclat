@@ -14,18 +14,18 @@
   const slides=[...carousel.querySelectorAll('[data-feature-slide]')],dots=[...carousel.querySelectorAll('.featured-dots button')];
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLocaleLowerCase('fr');
   const releases=Array(slides.length).fill(null);
+  const priority=['La Présence Fatale','The Man I Wanted to Marry','Tango d’un cœur meurtri'];
+  priority.forEach((name,index)=>{const match=books.find(book=>normalize(book.title)===normalize(name));if(match&&index<releases.length)releases[index]=match});
   books.filter(book=>Number(book.newReleaseOrder)>0&&Number(book.newReleaseOrder)<=slides.length).sort((a,b)=>Number(a.newReleaseOrder)-Number(b.newReleaseOrder)).forEach(book=>{const slot=Number(book.newReleaseOrder)-1;if(!releases[slot])releases[slot]=book});
-  const priority=['Quand l’espoir renaît','AKOUBA','Le Venin de la haine'];
-  priority.forEach(name=>{const match=books.find(book=>normalize(book.title)===normalize(name));if(match&&!releases.includes(match)){const slot=releases.indexOf(null);if(slot>=0)releases[slot]=match}});
   [...books].sort((a,b)=>Number(b.year||0)-Number(a.year||0)).forEach(book=>{if(!releases.includes(book)){const slot=releases.indexOf(null);if(slot>=0)releases[slot]=book}});
   releases.filter(Boolean).forEach((book,index)=>{
    const root=slides[index];if(!root)return;
    const eyebrow=root.querySelector('.featured-copy .eyebrow'),title=root.querySelector('.featured-copy h3'),desc=root.querySelector('.featured-copy>p:not(.eyebrow)'),link=root.querySelector('.featured-link'),img=root.querySelector('.featured-visual img'),note=root.querySelector('.featured-visual>span');
    if(eyebrow)eyebrow.textContent=`NOUVELLE PARUTION · ${book.genre||'LIVRE'}${book.year?` · ${book.year}`:''}`;
    if(title)title.textContent=book.title;
-   if(desc){const summary=book.desc||`Découvrez ${book.title}, de ${book.author}.`;desc.textContent=summary.length>230?`${summary.slice(0,227).replace(/\s+\S*$/,'')}…`:summary}
+   if(desc){const summary=book.desc||`Découvrez ${book.title}, de ${book.author}.`;desc.textContent=`${book.author||''} · ${book.price||'Prix à confirmer'}. ${summary.length>195?`${summary.slice(0,192).replace(/\s+\S*$/,'')}…`:summary}`}
    if(link){link.href=`livre.html?id=${encodeURIComponent(book.title)}`;link.setAttribute('aria-label',`Découvrir la fiche de ${book.title}`);link.firstChild.textContent='Découvrir le livre '}
-   const cover=safeURL(book.coverImage);if(img&&cover){img.src=cover;img.alt=`Couverture du livre ${book.title}`;img.loading=index===0?'eager':'lazy';img.hidden=false;if(note)note.textContent='COUVERTURE DU LIVRE'}else if(img){img.hidden=true;if(note)note.textContent='PARUTION RÉCENTE'}
+   const cover=safeURL(book.promoImage)||safeURL(book.coverImage);if(img&&cover){img.src=cover;img.alt=book.promoImage?`Affiche officielle de parution pour ${book.title}`:`Couverture du livre ${book.title}`;img.loading=index===0?'eager':'lazy';img.hidden=false;if(note)note.textContent=book.promoImage?'AFFICHE DE PARUTION':'COUVERTURE DU LIVRE'}else if(img){img.hidden=true;if(note)note.textContent='PARUTION RÉCENTE'}
    root.dataset.featureTitle=book.title;
    if(dots[index])dots[index].setAttribute('aria-label',`Afficher ${book.title}`);
   });
