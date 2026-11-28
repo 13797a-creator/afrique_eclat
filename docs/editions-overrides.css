@@ -20,3 +20,41 @@
 .book-editorial-photo{width:min(1080px,calc(100% - 40px));margin:clamp(48px,8vw,104px) auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:center;gap:clamp(26px,5vw,72px);padding:clamp(18px,4vw,44px);background:#efede5;color:#26231f}.book-editorial-photo figure{margin:0;overflow:hidden;aspect-ratio:1.25}.book-editorial-photo img{display:block;width:100%;height:100%;object-fit:cover}.book-editorial-photo h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.02;margin:.3em 0}.book-editorial-photo p:not(.eyebrow){font-size:1.05rem;line-height:1.7}.book-editorial-photo a{display:inline-block;margin-top:14px;color:#7f271c;text-underline-offset:4px;font-weight:700}@media(max-width:700px){.book-editorial-photo{grid-template-columns:1fr;width:calc(100% - 28px);margin:48px auto;gap:22px}.book-editorial-photo figure{aspect-ratio:1.15}.book-editorial-photo h2{font-size:2.15rem}}
 
 .author-card-art.photo-backed .author-card-plate{display:none}
+/* Lisibilité renforcée sur toutes les pages publiques */
+body.new-design{font-size:17px}
+.new-design .topbar nav a{font-size:14px;letter-spacing:.045em}
+.new-design .topbar .top-cta{font-size:14px;padding:14px 18px}
+.new-design .wordmark{font-size:11px;letter-spacing:.09em}
+.new-design .wordmark b{font-size:14px}
+.new-design :is(.eyebrow,.gallery-hero .eyebrow){font-size:12px;letter-spacing:.12em;line-height:1.5}
+.new-design small,.new-design figcaption{font-size:13px;line-height:1.5}
+.new-design .mini-book>span{font-size:12px;letter-spacing:.07em;line-height:1.45}
+.new-design .mini-book p{font-size:15px;line-height:1.55}
+.new-design .mini-book>a:last-child{font-size:13px;letter-spacing:.04em}
+.new-design .journal-controls button,.new-design .catalogue-page .filters button{font-size:13px;letter-spacing:.045em}
+.new-design .availability-label,.new-design .catalogue-page .mini-book>span,.new-design .catalogue-page .mini-book>a:last-child{font-size:13px}
+.new-design .book-source-note,.new-design .author-nationality,.new-design .author-profile-bio,.new-design .gallery-card-meta>span,.new-design .gallery-note{font-size:14px;line-height:1.6}
+.new-design .gallery-card-meta small,.new-design .gallery-index,.new-design .gallery-toolbar span:last-child{font-size:12px;letter-spacing:.07em}
+.new-design .contact-page form small{font-size:13px}
+.new-design .footer-new small{font-size:12px}
+@media(min-width:601px) and (max-width:950px){
+ .new-design .topbar nav{display:none;position:absolute;top:82px;left:0;right:0;z-index:30;padding:22px 5vw;background:var(--paper);border-bottom:1px solid #191a1b22;flex-direction:column;align-items:flex-start;gap:17px}
+ .new-design .topbar nav.open{display:flex}
+ .new-design .topbar nav a{font-size:15px}
+ .new-design .menu-toggle{display:block;font-size:26px;padding:9px;color:#272122}
+ .new-design .topbar .top-cta{font-size:13px;padding:13px 15px}
+}
+@media(max-width:600px){
+ .new-design .topbar nav{gap:17px;padding:22px 7vw}
+ .new-design .topbar nav a{font-size:16px}
+ .new-design .topbar .top-cta{font-size:11px;padding:10px 11px;margin-right:5px}
+ .new-design .menu-toggle{font-size:25px}
+ .new-design .journal-controls button{font-size:12px;line-height:1.4;min-height:48px}
+ .new-design .gallery-card-meta strong{font-size:1.08rem}
+ .new-design .gallery-card-meta>span{font-size:13px}
+ .new-design .mini-book>span{font-size:11px}
+ .new-design .mini-book p{font-size:14px}
+ .new-design .mini-book>a:last-child{font-size:11px;padding:11px 8px;white-space:normal;text-align:center}
+ .new-design .catalogue-page .filters button{font-size:12px}
+}
+@media(max-width:360px){.new-design .topbar .top-cta{font-size:10px;padding:9px 8px}.new-design .wordmark{font-size:10px}.new-design .wordmark b{font-size:12px}}
