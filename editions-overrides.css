@@ -87,3 +87,6 @@ body.new-design{font-size:17px}
 .authors-page-body .author-nationality{margin:0 0 8px;color:#554d43;font:700 12px/1.5 Arial,sans-serif;letter-spacing:.02em}.author-profile-hero .profile-country{color:#e8bd70;font:700 13px/1.5 Arial,sans-serif;letter-spacing:.1em}
 
 .hero-partner-link{display:block;width:max-content;max-width:100%;margin-top:9px;color:#f2c76b;font:700 13px/1.5 Arial,sans-serif;text-underline-offset:4px}.hero-partner-link:hover,.hero-partner-link:focus-visible{color:#fff5e9}
+
+/* Author repertoire portraits and readable biography cards */
+.author-card-art.photo-backed{background:#e7ddcc;overflow:hidden}.author-card-art.photo-backed>.author-custom-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.88)}.author-card-art.photo-backed:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(transparent,#17130dbf);pointer-events:none}.author-card-art.photo-backed .author-card-plate{background:#fffaf0ed;color:#29251f;box-shadow:0 10px 30px #17130d24}.author-card-art.photo-backed .author-card-count{z-index:2}.author-profile-bio{max-width:68ch}.authors-page-body .author-card-copy>ul{min-height:1.2em}.author-profile-photo{object-fit:cover;object-position:center 25%}
