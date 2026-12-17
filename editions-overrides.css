@@ -150,3 +150,6 @@ body.new-design{font-size:17px}
 .partner-feature-message>p:first-child{font-size:clamp(22px,3vw,32px);color:#e8bd70}
 .partner-feature-message .partner-feature-actions{justify-content:center}
 @media(max-width:520px){.partner-feature{padding:54px 7vw 70px;gap:21px}.partner-feature .partner-feature-art{width:min(76vw,290px)}.partner-feature-copy h2{font-size:clamp(38px,10vw,54px)}.partner-feature-message>p:not(.eyebrow){font-size:16px}.partner-feature-message .partner-feature-actions{align-items:center;flex-direction:column}}
+
+.house-services-art:has(img[src="assets/equipe-manuscrit-maison.jpeg"]){min-height:0;background:#211911}
+.house-services-art img[src="assets/equipe-manuscrit-maison.jpeg"]{min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain}
