@@ -114,20 +114,6 @@
     "sourceLabel": "Page Facebook officielle"
   },
   {
-    "id": "story-upcoming-titles",
-    "kind": "Prochaine parution",
-    "image": "assets/carnet-archive.webp",
-    "imageAlt": "Illustration typographique des prochaines parutions",
-    "imageLabel": "ILLUSTRATION · DATES À CONFIRMER",
-    "eyebrow": "PROCHAINEMENT · CATALOGUE",
-    "title": "Trois histoires en préparation.",
-    "excerpt": "La maison annonce L’Enfer terrestre d’Ingall, roman de Gaila M. L. Adamou ; la réédition du recueil Freiner la mort précipitée de Fondjo Jean-Baptiste ; et le conte jeunesse M’Balla et les épreuves de Gongodia d’Ettien Yao Arthur. Les dates de sortie officielles restent à communiquer.",
-    "link": "catalogue.html",
-    "linkLabel": "Parcourir les ouvrages",
-    "source": "https://www.facebook.com/profile.php?id=100064146966159",
-    "sourceLabel": "Page Facebook officielle"
-  },
-  {
     "id": "story-manue-myrtille-togo",
     "kind": "Rencontres",
     "image": "assets/carnet-poetry.webp",
@@ -276,18 +262,6 @@
     "sourceLabel": "Lire la publication source"
   },
   {
-    "id": "story-archives",
-    "kind": "Archives",
-    "image": "assets/carnet-archive.webp",
-    "imageAlt": "Manuscrits anciens classés à la main",
-    "imageLabel": "ARCHIVES · 2023",
-    "eyebrow": "DANS LES ARCHIVES",
-    "title": "Les visages changeants de la poésie.",
-    "excerpt": "Paru en 2023, Les Masques Évanescents de Rolland Sotchoedo rejoint les premières traces du catalogue aujourd’hui présenté par la maison.",
-    "link": "livre.html?id=Les%20Masques%20%C3%89vanescents",
-    "linkLabel": "Retrouver le recueil"
-  },
-  {
     "id": "story-parutions-facebook",
     "kind": "Nouvelle parution",
     "image": "assets/atelier-afrique.webp",
@@ -300,20 +274,6 @@
     "linkLabel": "Voir les livres ajoutés",
     "source": "https://www.facebook.com/profile.php?id=100064146966159",
     "sourceLabel": "Consulter la page Facebook"
-  },
-  {
-    "id": "story-femmes-dabord",
-    "kind": "Nouvelle parution",
-    "image": "assets/atelier-detail.webp",
-    "imageAlt": "Illustration de pages de lecture et d’écriture",
-    "imageLabel": "ILLUSTRATION DU SITE · ESSAI",
-    "eyebrow": "ESSAI · NATHANAËL N’GORAN",
-    "title": "Interroger les inégalités devenues familières.",
-    "excerpt": "Dans Les Femmes d’abord, Nathanaël N’Goran questionne les mécanismes sociaux, religieux et culturels qui entretiennent l’oppression des femmes et invite à repenser l’éducation, les discours et la place accordée aux femmes. La page annonce le prix de 5 000 F CFA.",
-    "link": "livre.html?id=Les%20Femmes%20d%E2%80%99abord",
-    "linkLabel": "Découvrir l’essai",
-    "source": "https://www.facebook.com/profile.php?id=100064146966159",
-    "sourceLabel": "Publication de la maison"
   },
   {
     "id": "story-sursaut",
@@ -392,7 +352,7 @@
     const defaultsBooks=Array.isArray(window.CATALOGUE)?window.CATALOGUE:[];const savedBooks=Array.isArray(stored.books)?stored.books:[];const savedByTitle=new Map(savedBooks.map(book=>[book.title,book]));const books=defaultsBooks.map(base=>{const saved=savedByTitle.get(base.title);if(!saved)return base;savedByTitle.delete(base.title);const item={...base,...saved};if(base.sourceURL)item.sourceURL=base.sourceURL;if(base.coverImage)item.coverImage=base.coverImage;if(base.title==='Kayeli et l’ombre gardienne'&&saved.price==='4 000 F CFA')item.price=base.price;if(base.title==='Les Prophéties de Mei Oni Nioub'&&saved.price==='7 000 F CFA'){item.price=base.price;item.retailers=base.retailers;item.availability=base.availability}if(base.title==='Quand l’espoir renaît'&&saved.price==='Nous consulter'){item.price=base.price;item.retailers=base.retailers;item.availability=base.availability}if(base.title==='Le Cri des déshérités'&&saved.price==='À confirmer'){item.price=base.price;item.availability=base.availability;item.retailers=base.retailers}return item}).concat([...savedByTitle.values()]);
     const names=[...new Set(books.map(b=>String(b.author||'').trim()).filter(Boolean))];
     const repertoire=Array.isArray(window.AE_AUTHOR_REPERTOIRE)?window.AE_AUTHOR_REPERTOIRE:[];const migrated=stored.authorRepertoireVersion!=='20261203-4';const savedAuthors=Array.isArray(stored.authors)?stored.authors:[];const authors=repertoire.map(seed=>{const saved=savedAuthors.find(item=>item.name===seed.name)||{};const book=books.find(item=>item.author===seed.name)||{};const base={...seed,bio:seed.bio||book.authorBio||'',nationality:seed.nationality||book.authorNationality||'',photo:seed.photo||book.authorPhoto||'',photoSource:seed.photoSource||book.authorPhotoSource||'',phone:seed.phone||''};return migrated?{...saved,...base,featured:saved.featured??base.featured}:{...base,...saved,bio:saved.bio||base.bio,nationality:saved.nationality||base.nationality,photo:saved.photo||base.photo,photoSource:saved.photoSource||base.photoSource,phone:saved.phone||base.phone}});for(const author of savedAuthors){if(!authors.some(item=>item.name===author.name))authors.push(author)}for(const name of names){if(!authors.some(item=>item.name===name)){const book=books.find(item=>item.author===name)||{};authors.push({name,genre:book.genre||'Auteur',bio:book.authorBio||'',nationality:book.authorNationality||'',photo:book.authorPhoto||'',photoSource:book.authorPhotoSource||'',phone:''})}}
-    const defaults=NEWS.map(x=>({...x}));const news=Array.isArray(stored.news)?[...stored.news]:[];for(const item of defaults){if(!news.some(saved=>saved.id===item.id))news.push(item)}const criStory=news.find(item=>item.id==='story-cri-buyo'||item.title==='Le Cri des déshérités célébré à Buyo.');if(criStory&&!String(criStory.excerpt||'').includes('5 000 F CFA'))criStory.excerpt=defaults.find(item=>item.id==='story-cri-buyo'||item.title==='Le Cri des déshérités célébré à Buyo.')?.excerpt||criStory.excerpt;return {books,authors,news};
+    const defaults=NEWS.map(x=>({...x}));const news=Array.isArray(stored.news)?[...stored.news]:[];for(const item of defaults){if(!news.some(saved=>saved.id===item.id))news.push(item)}const criStory=news.find(item=>item.id==='story-cri-buyo'||item.title==='Le Cri des déshérités célébré à Buyo.');if(criStory&&!String(criStory.excerpt||'').includes('5 000 F CFA'))criStory.excerpt=defaults.find(item=>item.id==='story-cri-buyo'||item.title==='Le Cri des déshérités célébré à Buyo.')?.excerpt||criStory.excerpt;return {books,authors,news:news.filter(item=>!["story-archives","story-femmes-dabord","story-upcoming-titles"].includes(item.id))};
   }
   function save(value){localStorage.setItem(KEY,JSON.stringify({...value,authorRepertoireVersion:'20261203-4'}));}
   window.AE_CMS={key:KEY,read,save,defaultNews:()=>NEWS.map(x=>({...x}))};
