@@ -175,3 +175,7 @@ body.new-design{font-size:17px}
 
 .publishing-illustration{width:100%;min-width:0;align-self:center;justify-self:center}
 .publishing-illustration img{display:block;width:100%;height:auto;object-fit:contain}
+
+.publishing-hero.publishing-hero-image{display:block;min-height:0;padding:0;background:none;overflow:hidden}
+.publishing-hero-image:before{display:none}
+.publishing-hero-image .publishing-illustration{width:100%;max-width:1100px;margin:0 auto}
