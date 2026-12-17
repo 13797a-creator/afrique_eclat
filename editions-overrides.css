@@ -157,7 +157,7 @@ body.new-design{font-size:17px}
 /* Visuel du catalogue */
 .catalogue-mast-art .mast-art-photo { background: #080706 url('assets/afrique-diamant-catalogue.jpeg') center / contain no-repeat; }
 
-.authors-art-main { object-fit: contain; object-position: center; filter: none; background-color: transparent; }
+.authors-art-main { width: auto; max-width: 89%; height: 88%; inset: 0 auto auto 0; object-fit: contain; object-position: left center; filter: none; background: transparent; }
 
 .voices-redesign .voices-photo img { object-fit: contain; object-position: center; background-color: #080706; }
 
