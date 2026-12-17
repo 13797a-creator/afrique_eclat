@@ -153,3 +153,6 @@ body.new-design{font-size:17px}
 
 .house-services-art:has(img[src="assets/equipe-manuscrit-maison.jpeg"]){min-height:0;background:#211911}
 .house-services-art img[src="assets/equipe-manuscrit-maison.jpeg"]{min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain}
+
+/* Visuel du catalogue */
+.catalogue-mast-art .mast-art-photo { background: #080706 url('assets/afrique-diamant-catalogue.jpeg') center / contain no-repeat; }
