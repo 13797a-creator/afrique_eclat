@@ -189,3 +189,5 @@ body.new-design .topbar nav a[aria-current="page"]{color:#fff8ed;background:#922
 body.new-design .topbar nav a[aria-current="page"]:hover{color:#fff8ed}
 body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .wordmark[aria-current="page"]{outline:2px solid #922d23;outline-offset:4px}
 @media(max-width:1100px){body.new-design .topbar nav a[aria-current="page"]{padding:8px 11px}}
+
+body.new-design .wordmark .real-logo,body.new-design .footer-new .real-logo{border-radius:50%;background:transparent;object-fit:contain;flex-shrink:0}
