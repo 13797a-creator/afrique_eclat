@@ -178,4 +178,4 @@ body.new-design{font-size:17px}
 
 .publishing-hero.publishing-hero-image{display:block;min-height:0;padding:0;background:none;overflow:hidden}
 .publishing-hero-image:before{display:none}
-.publishing-hero-image .publishing-illustration{width:100%;max-width:1100px;margin:0 auto}
+.publishing-hero-image .publishing-illustration{width:100%;max-width:none;margin:0}
