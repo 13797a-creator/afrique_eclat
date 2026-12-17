@@ -159,8 +159,8 @@ body.new-design{font-size:17px}
 
 .authors-art-main { object-fit: contain; object-position: center; filter: none; background-color: #080706; }
 
-.voices-redesign .voices-photo img { object-fit: contain; object-position: center; background-color: #080706; }
+.voices-redesign .voices-photo img { width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center; background-color: transparent; filter: none; }
 
 .journal-cover-photo { width: auto; max-width: 88%; left: 44%; right: auto; translate: -50% 0; object-fit: contain; object-position: center; filter: none; background-color: transparent; }
 
-.journal-follow-image img[src$='cercle-lecteurs-carnet.jpeg'] { object-fit: contain; object-position: center; background-color: #080706; }
+.journal-follow-image img[src$='cercle-lecteurs-carnet.jpeg'] { width: 100%; height: 100%; inset: 0; object-fit: cover; object-position: center; background-color: transparent; filter: none; }
