@@ -190,4 +190,7 @@ body.new-design .topbar nav a[aria-current="page"]:hover{color:#fff8ed}
 body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .wordmark[aria-current="page"]{outline:2px solid #922d23;outline-offset:4px}
 @media(max-width:1100px){body.new-design .topbar nav a[aria-current="page"]{padding:8px 11px}}
 
-body.new-design .wordmark .real-logo,body.new-design .footer-new .real-logo{border-radius:50%;background:transparent;object-fit:contain;flex-shrink:0}
+
+.home-hero-logo{position:absolute;left:calc(100% + 3vw);top:14%;width:clamp(105px,15vw,240px);height:auto;pointer-events:none}
+@media(max-width:1100px){.home-hero-logo{left:calc(100% + 1vw);width:clamp(80px,10vw,140px)}}
+@media(max-width:760px){.home-hero-logo{position:static;display:block;width:90px;margin:0 0 12px auto}}
