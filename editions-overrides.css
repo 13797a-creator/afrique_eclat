@@ -218,3 +218,6 @@ body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .w
 .partner-feature .partner-media{grid-template-columns:1fr;max-width:390px;gap:18px}
 .partner-feature .partner-media .partner-feature-art,.partner-media .partner-player{height:clamp(230px,75vw,350px)}
 }
+
+/* Le visuel d’accueil est sans texte intégré pour éviter les doublons avec le titre du site. */
+.hero-image{background-image:url("assets/afrique-diamant-intention.jpeg")}
