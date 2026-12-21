@@ -57,6 +57,21 @@
     const retailers=detail.querySelector('.book-retailers');
     (retailers||detail).append(note);
   }
+  const chronicles=(window.AE_CMS?.read()?.news||[]).filter(item=>item.kind==='Chronique littéraire'&&item.bookTitle===book.title);
+  const chronicleSection=document.createElement('section');
+  chronicleSection.className='book-chronicles';
+  chronicleSection.id='chroniques-litteraires';
+  const chronicleTitle=document.createElement('h2');
+  chronicleTitle.textContent='Chroniques littéraires';
+  chronicleSection.append(chronicleTitle);
+  if(chronicles.length){
+    const list=document.createElement('div');list.className='book-chronicles-list';
+    for(const item of chronicles){const link=document.createElement('a');link.href=`actualites.html#news-${String(item.id||'').replace(/[^\w-]/g,'')}`;link.textContent=item.title||'Lire la chronique';list.append(link)}
+    chronicleSection.append(list);
+  }else{
+    const note=document.createElement('p');note.textContent='Les chroniques consacrées à cet ouvrage seront publiées ici.';chronicleSection.append(note);
+  }
+  detail.after(chronicleSection);
   const subtitle=String(book.subtitle||'').trim();
   const title=detail.querySelector('.detail-copy h1');
   if(subtitle&&title){

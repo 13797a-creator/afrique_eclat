@@ -198,6 +198,21 @@ body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .w
 .hero-new > .home-hero-logo{position:absolute;left:auto;right:6vw;top:9%;width:clamp(110px,15vw,240px);height:auto;z-index:3;margin:0;pointer-events:none}
 @media(max-width:760px){.hero-new > .home-hero-logo{right:5vw;top:12%;width:82px}}
 
+/* Identité visuelle à plat fournie par la maison, avec son fond blanc d'origine. */
+.wordmark .real-logo,.topbar .real-logo,.footer-new .real-logo{object-fit:contain;background:#fff}
+.hero-new > .home-hero-logo{width:clamp(145px,17vw,230px);max-height:210px;object-fit:contain;object-position:top right;background:#fff;padding:8px;box-shadow:0 18px 44px #0005}
+@media(max-width:760px){.hero-new > .home-hero-logo{width:clamp(100px,25vw,132px);max-height:122px;padding:5px;right:3vw;top:1%}}
+
+.story-book-link{margin:0 0 12px;color:#8d3328;font:700 8px/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.story-book-link a{border-bottom:1px solid currentColor}
+.book-chronicles{margin:50px auto 90px;width:min(1060px,84vw);padding:32px clamp(22px,4vw,48px);background:#fffaf2;border-top:3px solid #963326;box-shadow:0 12px 38px #32261d12}
+.book-chronicles h2{margin:0 0 16px;font:normal clamp(30px,4vw,45px)/1 Georgia,serif;color:#272320}
+.book-chronicles>p{margin:0;color:#655d53;font:15px/1.6 Georgia,serif}
+.book-chronicles-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.book-chronicles-list a{display:block;padding:16px 18px;background:#f1e7d8;border-left:2px solid #d8a847;font:italic 18px/1.25 Georgia,serif}
+@media(max-width:640px){.book-chronicles{width:calc(100% - 32px);margin:32px auto 56px;padding:24px 18px}.book-chronicles-list{grid-template-columns:1fr}}
+@media(max-width:600px){.hero-title h1{font-size:clamp(55px,15vw,68px);letter-spacing:-.075em}}
+
 .partner-feature .partner-media{display:grid;grid-template-columns:repeat(2,minmax(0,330px));align-items:center;justify-content:center;gap:clamp(16px,3vw,42px);width:min(100%,760px)}
 .partner-feature .partner-media .partner-feature-art{width:100%;grid-row:auto;aspect-ratio:4/5}
 .partner-feature .partner-video{display:block;width:100%;max-height:440px;aspect-ratio:4/5;object-fit:contain;background:#142723;border-radius:14px;box-shadow:0 22px 60px #0c201c66}
