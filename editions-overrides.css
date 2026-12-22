@@ -241,3 +241,4 @@ body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .w
 
 /* Le visuel d’accueil est sans texte intégré pour éviter les doublons avec le titre du site. */
 .hero-image{background-image:url("assets/afrique-diamant-intention.jpeg")}
+.maison-hero.interior-hero::after{content:none}.maison-hero-logo{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:clamp(170px,19vw,290px);height:auto}@media(max-width:1180px){.maison-hero-logo{position:static;display:block;transform:none;width:130px;margin:0 0 30px}}
