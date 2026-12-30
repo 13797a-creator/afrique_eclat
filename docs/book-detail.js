@@ -52,7 +52,7 @@
     link.href=source;
     link.target='_blank';
     link.rel='noopener';
-    link.textContent='Voir la page Facebook officielle ↗';
+    link.textContent='Voir la page Facebook officielle ↗︎';
     note.append(' ',link);
     const retailers=detail.querySelector('.book-retailers');
     (retailers||detail).append(note);
