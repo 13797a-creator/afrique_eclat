@@ -248,3 +248,6 @@ body.new-design .topbar .top-cta[aria-current="page"],body.new-design .topbar .w
 .mini-cover:has(img[src^="assets/mockups/"]),.detail-cover:has(img[src^="assets/mockups/"]),.featured-visual:has(img[src^="assets/mockups/"]){background:linear-gradient(#d2d2d2,#f4f4f4)}.mini-cover:has(img[src^="assets/mockups/"])::after{content:none}.mini-cover img[src^="assets/mockups/"],.detail-cover img[src^="assets/mockups/"]{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;filter:none!important;transform:none;animation:none;mix-blend-mode:normal}.mini-book:hover .mini-cover img[src^="assets/mockups/"]{transform:scale(1.04)}
 .detail-cover:has(img[src^="assets/mockups/"]){height:auto!important;min-height:0!important;aspect-ratio:1010/1160;align-self:center;width:100%}
 .story-card img[src^="assets/mockups/"]{object-fit:contain!important;background:linear-gradient(#d2d2d2,#f4f4f4)}
+
+.detail-desc{white-space:pre-line}
+.detail-cover:has(img[src^="assets/mockups/"]){align-self:start}
